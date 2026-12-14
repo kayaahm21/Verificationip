@@ -191,8 +191,8 @@ module tb_rsi_bypass_check;
         push32(q, hid);
         push16(q, 16'd960); push16(q, 16'(darbe)); push16(q, 16'(ornek));
         q.push_back(8'h03); q.push_back(8'h01);               // 34 SHOB kullanimi, 35 mod = 1 (Bypass)
-        q.push_back(8'(n1)); q.push_back(8'(n2)); q.push_back(8'(n3));
-        for (int i = 0; i < 17; i++) q.push_back(8'h00);
+        push16(q, 16'(n1)); push16(q, 16'(n2)); push16(q, 16'(n3));   // 36..41 (u16)
+        for (int i = 0; i < 14; i++) q.push_back(8'h00);   // 42..55
         pkt = new[q.size()];
         foreach (q[i]) pkt[i] = q[i];
         track_cfg_msgs(pkt, 1'b0);

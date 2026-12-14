@@ -20,6 +20,10 @@ v1.0.14 tabanli. HO (hüzme oluşturma) davranışı değişmedi; mod her turda 
 - Kanalların RSİ1: 0.., RSİ2: n1.., RSİ3: n1+n2.. bitişik dağıtımı varsayımdır; farklıysa yalnız **UYARI** (hata değil). Birleşim kontrolü yine eksik/çift kanalı yakalar.
 - Doğru/yanlış raporu bypass'ta da `rsi_tur_ozeti.txt` ve `rsiN_out.txt` içine yazılır.
 
+## `1DEA0003` yeni yerleşim (tasarım dokümanı güncellemesi)
+RSİ başına indirilecek kanal sayısı 960'ı sığdırmak için **u16** oldu: RSİ1 36-37, RSİ2 38-39, RSİ3 40-41; reserved 42..55 (14 B). Toplam 56 B değişmedi.
+Üretici, `rsi_pkg.sv`, testler ve `examples/*.txt` içindeki tüm `1DEA0003` satırları bu yerleşime çevrildi. Eski (u8) yerleşimle üretilmiş dosyalar yeni modelde yanlış okunur.
+
 ## Araçlar
 - `tools/gen_huzme_rounds.py`: `--round B,DARBE,ORNEK[,n1,n2,n3]` (varsayılan 100,100,0). HO ve bypass turları karışık verilebilir. Örnek: `examples/input_bypass_turlari.txt` (`--round B,1,4 --round 8,2,4 --round B,2,8 --period-ns 200000`).
 - HB periyodunu bypass için büyük tutun (≥200 µs; mesaj 2080+7680·N bayt).

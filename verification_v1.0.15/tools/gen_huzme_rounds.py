@@ -76,8 +76,9 @@ def sifpga_huzpar(offsets, huzme_id, m, darbe, ornek, nk, bypass=False):
         data += le(o, 8)
     data += le(huzme_id, 4) + le(m, 2) + le(darbe, 2) + le(ornek, 2)
     data += [0x03, 0x01 if bypass else 0x00]  # SHOB kullanimi (bit0 SHOB-1, bit1 SHOB-2), calisma modu (0 HO/SHO, 1 Bypass)
-    data += [nk[0], nk[1], nk[2]]
-    data += [0] * 17
+    for v in nk:                            # RSI1/2/3 indirilecek kanal sayisi: u16 (36..41) - tasarim dokumani guncel hali
+        data += le(v, 2)
+    data += [0] * 14                        # reserved 42..55
     assert len(data) == 56
     return data
 
@@ -143,8 +144,8 @@ def main():
         if byp:
             if darbe * ornek > 16384:
                 raise SystemExit("tur %d: bypass'ta N (darbe*ornek) <= 16384 olmali" % (r + 1))
-            if sum(nk) > 960 or max(nk) > 255:
-                raise SystemExit("tur %d: bypass n1,n2,n3 <= 255 ve toplam <= 960 olmali (kalan RSI3'e gider)" % (r + 1))
+            if sum(nk) > 960 or max(nk) > 65535:
+                raise SystemExit("tur %d: bypass n1+n2+n3 <= 960 olmali (kalan RSI3'e gider)" % (r + 1))
         elif m < 4 or m > 96 or m % 4:
             raise SystemExit("tur %d: M 4..96 arasi ve 4'un kati olmali: %d" % (r + 1, m))
         if darbe <= 0 or ornek <= 0 or ornek % 4:

@@ -45,7 +45,7 @@ RSİ1, RSİ2, RSİ3 için **ayrı birer örnek** gerekir (`RSI_ID = 1, 2, 3`).
 | **Bitişiklik** | Kelimeler arasında boşluk yok |
 | **ID ve LEN** | ID `0x00000002`; `8 + LEN` = gelen bayt sayısı |
 | **Header** | huzme ID, darbe, örnek `1DEA0003` ile aynı; durum 0/1; alma hüzme sayısı M ya da bu RSİ'nin kanal sayısı; reserved ve GAÇ maskelerinin 30/31. bitleri sıfır (uyarı) |
-| **Kanal sayısı** | `K` = `1DEA0003`'teki bu RSİ'ye indirilecek hüzme sayısı (bayt 36/37/38) |
+| **Kanal sayısı** | `K` = `1DEA0003`'teki bu RSİ'ye indirilecek hüzme sayısı (bayt 36-37 / 38-39 / 40-41, her biri u16 - v1.0.15) |
 | **Desen / birleştirme kuralı** | Her kanalın her örneği `±çarpan·kod` desenine uymalı, kanal içinde hüzme aynı ve örnek sırası 0..N−1. **Çarpan otomatik bulunur:** 3 = SHOB-1+SHOB-2 **toplamı** (beklenen), 1 = yalnız SHOB-1, 2 = yalnız SHOB-2 |
 | **FOOTER** | Son 16 bayt `AAAAAAAA BBBBBBBB CCCCCCCC DDDDDDDD` ve mesajın sonunda |
 | **SCİT'ler** | Yalnızca raporlanır (GAÇ SCİT'te sıfır olmayan kelime sayısı, SHOB/SİBFPGA SCİT değerleri) |

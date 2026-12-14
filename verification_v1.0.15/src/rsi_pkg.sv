@@ -55,7 +55,7 @@ package rsi_pkg;
                 rsi_start_addr[k] = bytes_to_val(pkt, 24 + 96 + 8 * (k - 1), 8, 1'b0);
             rsi_start_valid = 1'b1;
             $display("[RSI] adres atama: RSI1=%h RSI2=%h RSI3=%h", rsi_start_addr[1], rsi_start_addr[2], rsi_start_addr[3]);
-        end else if (id[31:0] == ID_SIFPGA_HUZPAR && pkt.size() >= 24 + 39) begin
+        end else if (id[31:0] == ID_SIFPGA_HUZPAR && pkt.size() >= 24 + 42) begin
             if (t_count >= MAXR) begin
                 $display("[RSI] UYARI: en fazla %0d tur izlenir, bu 1DEA0003 atlandi", MAXR);
                 return;
@@ -63,7 +63,7 @@ package rsi_pkg;
             n = t_count;
             for (int k = 1; k <= NRSI; k++) begin
                 t_off[k][n] = bytes_to_val(pkt, 24 + 8 * (k - 1), 8, 1'b0);
-                t_nk[k][n]  = pkt[24 + 35 + k];
+                t_nk[k][n]  = bytes_to_val(pkt, 24 + 36 + 2 * (k - 1), 2, 1'b0);   // v1.0.15: n_k artik u16 (36/38/40)
             end
             t_hid[n]     = bytes_to_val(pkt, 24 + 24, 4, 1'b0);
             t_m[n]       = bytes_to_val(pkt, 24 + 28, 2, 1'b0);

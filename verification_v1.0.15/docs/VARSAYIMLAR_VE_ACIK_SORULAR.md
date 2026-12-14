@@ -15,10 +15,10 @@ ICD'de olmayan ya da doğrulanmamış her şey burada. **Kod bu varsayımlarla �
 | V7 | RSİ veri biçimi | **ICD ile doğrulandı:** ID, LEN, 88 B header, kanal başına N×I + N×Q (`float32`), GAÇ/SHOB/SİBFPGA SCİT, FOOTER; değerler tamsayı değerli (düz `float(x)`) varsayımı sürüyor | `process_round` (`sim_model_rsi.sv`) |
 | V8 | RSİ belleği | seyrek, dairesel değil, pointer/BAR yok; her MSI1/MSI2'de dök + sil | — |
 | V9 | RSİ kesmeleri | MSI1..MSI4 = bit 0..3 | `run_isr` (`sim_model_rsi.sv`) |
-| V10 | Hüzme → RSİ dağıtımı | `1DEA0003` bayt 36/37/38 = RSİ başına hüzme sayısı; **hangi** hüzmenin hangi RSİ'ye gittiği kontrol edilmez, yalnız sayı + birleşim (hepsi tam bir kez) | — |
+| V10 | Hüzme → RSİ dağıtımı | `1DEA0003` bayt 36-37/38-39/40-41 (u16) = RSİ başına hüzme/kanal sayısı; **hangi** hüzmenin hangi RSİ'ye gittiği kontrol edilmez, yalnız sayı + birleşim (hepsi tam bir kez) | — |
 | V11 | RSİ adresi | `1DEA0001` index 96..119 (3 × 8 B) + `1DEA0003` offset (0/8/16); ilk (en düşük) yazılan adres bu olmalı | `track_cfg_msgs` |
 | V12 | MSI7 | vektör bit 6 = SİFPGA adres atama sonrası RSY kesmesi (`0x40`); okunacak buffer yok | `run_isr` (`cpu_pkg.sv`) |
-| V13 | `1DEA0003` alan konumları | offset 0/8/16, ID 24, M 28 (2 B), darbe 30 (2 B), örnek 32 (2 B), SHOB 34, mod 35, n_k 36/37/38 | `track_cfg_msgs` |
+| V13 | `1DEA0003` alan konumları | offset 0/8/16, ID 24, M 28 (2 B), darbe 30 (2 B), örnek 32 (2 B), SHOB 34, mod 35, n_k 36/38/40 (u16 her biri), reserved 42..55 (14 B) | `track_cfg_msgs` |
 | V14 | TLP bölme | RSİ'ye yazımlar her boyutta olabilir (model birleştirir) | — |
 
 ## Açık sorular (tasarımcıya)
