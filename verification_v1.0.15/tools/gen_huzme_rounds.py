@@ -17,7 +17,7 @@ Tur parametreleri (--round, tekrarlanabilir):  M,DARBE,ORNEK[,n1,n2,n3]
   HO'da M 4..96 arasinda ve 4'un kati; ORNEK 4'un kati; n1+n2+n3 = M olmali. N = DARBE x ORNEK.
 
 BYPASS turu (v1.0.15):  B,DARBE,ORNEK[,n1,n2,n3]   (M her zaman 960 = 240 GAC x 4 kanal)
-  varsayilan n1,n2,n3 = 100,100,0 (kalan 760 kanal SIFPGA tarafindan otomatik RSI3'e gider).
+  varsayilan n1,n2,n3 = 320,320,320 (960 kanal esit dagitilir; n3 = 0 verilirse kalan kanallar SIFPGA tarafindan RSI3'e gider).
   Bypass'ta SHOB basina mesaj: 1048 + 3840*N bayt (N = DARBE x ORNEK, N <= 16384); RSI'ye: 2080 + 7680*N bayt.
   Ornek:  python3 gen_huzme_rounds.py --round B,1,4 --round 8,2,4 --round B,2,8 --period-ns 200000
 
@@ -134,7 +134,7 @@ def main():
                 raise SystemExit("--round B,DARBE,ORNEK[,n1,n2,n3]: %r" % spec)
             p = [960] + q
             if len(p) == 3:
-                p += [100, 100, 0]
+                p += [320, 320, 320]
         else:
             p = [int(x) for x in spec.split(",")]
         if len(p) not in (3, 6):
