@@ -158,10 +158,16 @@ def main():
         out.append("# --- TUR %d: MOD=%s M=%d darbe=%d ornek=%d N=%d  RSI basina %s=%d/%d/%d  huzme_id=0x%X ---"
                    % (r + 1, "BYPASS" if byp else "HO", m, darbe, ornek, darbe * ornek,
                       "kanal" if byp else "huzme", nk[0], nk[1], nk[2], hid))
-        out.append("77777777 %d" % a.period_ns)
+        d1 = shob_huzpar(hid, m, darbe, ornek, rnd, byp)
+        d2 = shob_huzpar(hid, m, darbe, ornek, rnd, byp)
+        # HB, iki SHOB HUZPAR'i PCIe'den gitmeden gelirse kacar ve 99999999 sonsuza dek bekler.
+        # Olculen PCIe hizi ~1.8 bayt/ns; 1.5 bayt/ns + 20 us pay, gerekirse periyot buyutulur.
+        need = (len(d1) + len(d2)) * 2 // 3 + 20000
+        period = max(a.period_ns, (need + 9999) // 10000 * 10000)
+        out.append("77777777 %d" % period)
         out.append(line(0, "1DEA0003", sifpga_huzpar(offs, hid, m, darbe, ornek, nk, byp)))
-        out.append(line(1, "0000E001", shob_huzpar(hid, m, darbe, ornek, rnd, byp)))
-        out.append(line(2, "0000E001", shob_huzpar(hid, m, darbe, ornek, rnd, byp)))
+        out.append(line(1, "0000E001", d1))
+        out.append(line(2, "0000E001", d2))
         out.append(line(3, "00000001", iub_huzpar(hid, rnd, a.iub_m, a.iub_n)))
         out.append("99999999")
 
